@@ -56,6 +56,17 @@ DNSSettings = Union[HTTPSDNSSettings, TLSDNSSettings]
 
 class PayloadContent(BaseModel):
     DNSSettings: DNSSettings
+    OnDemandRules: list[dict] = [
+        {
+            "Action": "EvaluateConnection",
+            "ActionParameters": [
+                {
+                    "Domains": ["ts.net"],
+                    "DomainAction": "NeverConnect",
+                },
+            ],
+        },
+    ]
     PayloadDisplayName: str
     PayloadIdentifier: str
     PayloadType: Literal["com.apple.dnsSettings.managed"] = "com.apple.dnsSettings.managed"
